@@ -1,0 +1,87 @@
+{% extends "dashboardlayout.html" %}
+
+{% block title %}
+Dashboard Home
+{% endblock %}
+
+{% block dashboard %}
+<div class="main" id="main">
+    <div class="head">
+        <h2>Home</h2>
+    </div>
+    <div class="homeheader">
+        <div class="user">
+            <img src="{{ userpfp }}" width="100px;" style="border-radius: 20px;">
+            <h2 style="text-align:center;">Hello, {{ username }}!</h2>
+        </div>
+    </div>
+    <div class="homebottom">
+        <h3 style="text-align:center">Daily Achievements</h3>
+        <div class="questlist">
+            {% for i in daily %}
+            <div class="quest" style="{% if daily[loop.index - 1] != 0 %}{% if daily[loop.index - 1]['progress'] == daily[loop.index - 1]['amount'] %}background-color:#01780b40{% endif %}{% else %}justify-content:center;{% endif %}">
+                {% if daily[loop.index - 1] == 0 %}
+                <h3>Check tomorrow to see if there is a new achievement!</h3>
+                {% else %}
+                <div>
+                    <i class="fa fa-star"
+                        style="font-size:32px;{% if daily[loop.index - 1]['rarity'] == 'COMMON' %}color: #b9b9b9;{% elif daily[loop.index - 1]['rarity'] == 'UNCOMMON' %}color: #fdb52f;{% elif daily[loop.index - 1]['rarity'] == 'RARE' %}color: #55c9ff;{% else %}color: #f304f3;{% endif %}"></i>
+                </div>
+                <div>
+                    <img src="{{ daily[loop.index - 1]['image'] }}" width="75" height="75"
+                        style="border-radius:20px;{% if daily[loop.index - 1]['rarity'] == 'UNCOMMON' %}box-shadow:0px 0px 15px #fdb52f{% if daily[loop.index - 1]['progress'] == daily[loop.index - 1]['amount'] %}c0{% else %}50{% endif %};{% elif daily[loop.index - 1]['rarity'] == 'RARE' %}box-shadow:0px 0px 15px #55c9ff{% if daily[loop.index - 1]['progress'] == daily[loop.index - 1]['amount'] %}c0{% else %}50{% endif %};{% elif daily[loop.index - 1]['rarity'] == 'ULTRARARE' %}box-shadow:0px 0px 15px #f304f3{% if daily[loop.index - 1]['progress'] == daily[loop.index - 1]['amount'] %}c0{% else %}50{% endif %};{% endif %}">
+                </div>
+                <div class="questtext">
+                    <h4>{{ daily[loop.index - 1]['name'] }}</h4>
+                    <p>{{ daily[loop.index - 1]['condition'] }}</p>
+                </div>
+                {% if daily[loop.index - 1]['progress'] == daily[loop.index - 1]['amount'] %}
+                <div style="flex-grow:1"></div>
+                <i class="fa fa-check" style="font-size:32px;"></i>
+                {% endif %}
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <h3 style="text-align:center">Weekly Achievement</h3>
+        <div class="questlist">
+            <div class="quest" style="{% if weekly != 0 %}{% if weekly['progress'] == weekly['amount'] %}background-color:#01780b40{% endif %}{% else %}justify-content:center;{% endif %}">
+                {% if weekly == 0 %}
+                <h3>Check next week to see if there is a new achievement!</h3>
+                {% else %}
+                <div><i class="fa fa-star" style="font-size:32px;color: #f304f3;"></i></div>
+                <div><img src="{{ weekly['image'] }}" width="75" height="75"
+                        style="border-radius:20px;box-shadow:0px 0px 15px #f304f3{% if weekly['progress'] == weekly['amount'] %}c0{% else %}50{% endif %};"></div>
+                <div class="questtext">
+                    <h4>{{ weekly['name'] }}</h4>
+                    <p>{{ weekly['condition'] }}</p>
+                </div>
+                {% if weekly['progress'] == weekly['amount'] %}
+                <div style="flex-grow:1"></div>
+                <i class="fa fa-check" style="font-size:32px;"></i>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+        <h3 style="text-align:center">Monthly Game</h3>
+        <div class="questlist">
+            <div class="quest" style="{% if monthly != 0 %}{% if monthly['status'] == 'BEATEN' %}background-color:#01780b40{% endif %}{% else %}justify-content:center;{% endif %}">
+                {% if monthly == 0 %}
+                <h3>Check next month to see if there is a new game!</h3>
+                {% else %}
+                <div><i class="fa fa-trophy" style="font-size:32px;color: {% if monthly['status'] == 'BEATEN' %}#fdb52f{% else %}#444{% endif %};"></i></i></div>
+                <div><img src="{{ monthly['icon'] }}" width="75" height="75" style="border-radius:20px"></div>
+                <div class="questtext">
+                    <h4>{{ monthly['title'] }}</h4>
+                    <p style="overflow-y:auto;max-height:40px;">{{ monthly['description'] }}</p>
+                </div>
+                {% if monthly['status'] == 'BEATEN' %}
+                <div style="flex-grow:1"></div>
+                <i class="fa fa-check" style="font-size:32px;"></i>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

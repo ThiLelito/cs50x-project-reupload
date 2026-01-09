@@ -1,0 +1,40 @@
+{% extends "dashboardlayout.html" %}
+
+{% block title %}
+Dashboard New Game
+{% endblock %}
+
+{% block dashboard %}
+<div class="main" id="main">
+    <div class="head">
+        <h2>Add Game:</h2>
+    </div>
+    <div class="newgame">
+        <form>
+            <div>
+                <a onclick="saveNewGame()"><i class="fa fa-check" style="font-size:36px;"></i></a>
+            </div>
+            <div>
+                <label for="gameImage" class="labelimg"><img id="gameImagePreview"
+                        src="/static/images/default/default.png"></label>
+                <input type="file" id="gameImage" name="gameImage" accept="image/png, image/jpg, image/jpeg"
+                    style="display: none;" onchange="loadFile(event)">
+            </div>
+            <div class="newgametext">
+                <input type="text" class="newgameinput" placeholder="Title" id="gameTitle">
+                <textarea class="newgameinput" placeholder="Description" id="gameDescription"></textarea>
+            </div>
+        </form>
+    </div>
+    <form class="newgameachievements" id="newgameachievements">
+        <div class="newgameaddachievement" id="addbutton">
+            <a onclick="newAchievement()">
+                <i class="fa fa-plus-square" style="font-size:48px;"></i>
+            </a>
+        </div>
+    </form>
+</div>
+<script type="text/javascript">
+    var freeid = {{ freeid| tojson | safe }};
+</script>
+{% endblock %}

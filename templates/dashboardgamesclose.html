@@ -1,0 +1,35 @@
+{% extends "dashboardlayout.html" %}
+
+{% block title %}
+Dashboard Games Close to 100%
+{% endblock %}
+
+{% block dashboard %}
+<div class="main" id="main">
+    <div class="head">
+        <h2>Games Close to 100%:</h2>
+    </div>
+    <div class="completedgames">
+        {% if closegames == [] %}
+        <h3 style="text-align:center">You don't have games close to 100%!</h3>
+        {% else %}
+        {% for game in closegames %}
+        <div class="{% if loop.index / 2 == 0.5 %}completedodd{% else %}completedeven{% endif %} completedgameslist">
+            <img src="{{ game['icon'] }}" width="100" style="border-radius:15px">
+            <div class="completedtext">
+                <h3>{{ game['title'] }}</h3>
+                <p>{{ game['description'] }}</p>
+            </div>
+            <div class="acprogressbarout">
+                <div class="acprogressbar" style="flex-direction:row">
+                    <div class="acprogress" style="width:{{ progress[loop.index - 1] }}%; align-content:center; justify-content:center;">
+                        {{ progress[loop.index - 1] }}%
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html lang='en'>
+
+    <head>
+        <link href="/static/style.css" rel="stylesheet">
+        <meta charset="UTF-8">
+        <title>Custom Achievements</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/x-icon" href="/static/images/customA.png">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    </head>
+
+    <body>
+        <nav>
+            <ul>
+                <li class="left"><a href="/"><img src="/static/images/customA.png" width="30px"
+                            style="transform: translate(-0%, -15%);"></a></li>
+                <li><a href="/">Home</a></li>
+                {% if session["user_id"] %}
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li class="right"><a href="/logout">Log Out</a></li>
+                {% else %}
+                <li><a href="/login">Get started</a></li>
+                <li class="right"><a href="/login">Login</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% block main %}{% endblock %}
+    </body>
+
+    <footer>
+        This webpage was developed by Thiago Lelles Fernandes for his CS50x's Final Project.<br>
+        Some of the images used in the webpage may not be my creation, others are.
+    </footer>
+</html>

@@ -1,0 +1,24 @@
+{% extends "homelayout.html" %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block main %}
+<div class="loginpar">
+    <div class="login">
+        <h2>Login</h2>
+        <form action="/login" method="post">
+            <label for="userlogin"><i class="fa fa-user-circle"></i></label>
+            <input type="text" name="userlogin" id="userlogin" placeholder="Username" id="userlogin" minlength="8">
+            <br>
+            <label for="passlogin"><i class="fa fa-lock"></i></label>
+            <input type="password" name="passlogin" id="passlogin" placeholder="Password" id="passlogin" minlength="8">
+            <br><a href="/" class="forgotpass">Forgot your password?</a><br>
+            <button class="loginbut index" type="submit">Login</button><br>
+        </form>
+
+        Not registered? <a href="/register"><b>Create an account</b></a><br>
+    </div>
+</div>
+{% endblock %}

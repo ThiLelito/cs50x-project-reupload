@@ -1,0 +1,29 @@
+{% extends "dashboardlayout.html" %}
+
+{% block title %}
+Dashboard Completed Game
+{% endblock %}
+
+{% block dashboard %}
+<div class="main" id="main">
+    <div class="head">
+        <h2>Games Completed:</h2>
+    </div>
+    <div class="completedgames">
+        {% if completedgames == [] %}
+            <h3 style="text-align:center">You don't have completed games!</h3>
+        {% else %}
+            {% for game in completedgames %}
+                <div class="{% if loop.index / 2 == 0.5 %}completedodd{% else %}completedeven{% endif %} completedgameslist">
+                    <div style="align-self:center"><i class="fa fa-trophy" style="font-size:32px;color: #fdb52f;"></i></div>
+                    <img src="{{ game['icon'] }}" width="100" style="border-radius:15px">
+                    <div class="completedtext">
+                    <h3>{{ game['title'] }}</h3>
+                    <p>{{ game['description'] }}</p>
+                </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "dashboardlayout.html" %}
+
+{% block title %}
+Dashboard User
+{% endblock %}
+
+{% block dashboard %}
+<div class="main" id="main">
+    <div class="head">
+        <h2>User Settings</h2>
+    </div>
+    <div class="settingsbg">
+        <div class="changepfp change">
+            <h3>Change Profile Picture:</h3>
+            <label for="pfpImage" style="cursor:pointer"><img id="gameImagePreview" src="{{ userpfp }}" width="200"
+                    height="200" style="border-radius:20px;"></label>
+            <input type="file" id="pfpImage" name="gameImage" accept="image/png, image/jpg, image/jpeg"
+                style="display: none;" onchange="loadFile(event)"><br>
+            <button onclick="changepfp()">Change</button>
+        </div>
+        <div class="changeuser change">
+            <h3>Change Username:</h3>
+            <form action="/savenewusername" method="post">
+                <label for="username">New Username:</label>
+                <input type="text" value="{{ username }}" placeholder="Username" id="username" name="username"
+                    minlength="8">
+                <button type="submit">Change</button>
+            </form>
+        </div>
+        <div class="changepwd change">
+            <h3>Change Password:</h3>
+            <form action="/savenewpassword" method="post">
+                <label for="password">Old Password:</label>
+                <input type="password" placeholder="Password" id="password" name="oldpassword" minlength="8">
+                <label for="repeatpassword">New Password:</label>
+                <input type="password" placeholder="New Password" id="newpassword" name="newpassword" minlength="8">
+                <label for="repeatpassword">Repeat Password:</label>
+                <input type="password" placeholder="Repeat Password" id="repeatpassword" name="repeatpassword"
+                    minlength="8">
+                <button type="submit">Change</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

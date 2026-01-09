@@ -1,0 +1,96 @@
+{% extends "dashboardlayout.html" %}
+
+{% block title %}
+Dashboard Edit Game
+{% endblock %}
+
+{% block dashboard %}
+<div class="main" id="main">
+    <div class="head">
+        <h2>Edit Game:</h2>
+    </div>
+    <div class="newgame">
+        <form>
+            <div class="editbuttons">
+                <a onclick="saveEditedGame()"><i class="fa fa-check" style="font-size:36px;"></i></a>
+                <a onclick="deleteGame()"><i class="fa fa-trash" style="font-size:36px;"></i></a>
+            </div>
+            <div>
+                <label for="gameImage" class="labelimg"><img id="gameImagePreview"
+                        src="{{ gametoedit[0]['icon'] }}"></label>
+                <input type="file" id="gameImage" name="gameImage" accept="image/png, image/jpg, image/jpeg"
+                    style="display: none;" onchange="loadFile(event)">
+            </div>
+            <div class="newgametext">
+                <input type="text" class="newgameinput" placeholder="Title" id="gameTitle"
+                    value="{{ gametoedit[0]['title'] }}">
+                <textarea class="newgameinput" placeholder="Description"
+                    id="gameDescription">{{ gametoedit[0]['description'] }}</textarea>
+            </div>
+            <input type="hidden" value="{{ gameid }}" id="gameid">
+        </form>
+    </div>
+    <form class="newgameachievements" id="newgameachievements">
+        <!-- FOR EACH ACHIEVEMENT -->
+        {% for achievement in achievementsofgame %}
+        <div class="newachievement" id="newachievement{{loop.index}}">
+            <div class="newachievementoptions"><a onclick="removeAchievement({{loop.index}})"><i class="fa fa-trash"
+                        style="font-size:20px;"></i></a></div>
+            <div class="newachievementimage"><label for="achImage{{loop.index}}" class="labelImg"><img
+                        id="previewAchImage{{loop.index}}" src="{{achievement.image}}"></label><input type="file"
+                    id="achImage{{loop.index}}" name="achImage{{loop.index}}" accept="image/png, image/jpg, image/jpeg"
+                    style="display: none;" onchange="loadAchievementImage(event, {{loop.index}})"></div>
+            <div class="newachievementchooserarity" id="newrarities{{loop.index}}">
+                <div class="newachievementrarity"><i class="fa fa fa-star" style="font-size:20px; color:#b9b9b9"></i><a
+                        onclick="setNewAchievementRarity(1, 'COMMON', {{loop.index}})"><i class="fa fa-square-o"
+                            style="font-size:20px;" id="ach{{loop.index}}rarity1"></i></a></div>
+                <div class="newachievementrarity"><i class="fa fa fa-star" style="font-size:20px; color:#fdb52f"></i><a
+                        onclick="setNewAchievementRarity(2, 'UNCOMMON', {{loop.index}})"><i class="fa fa-square-o"
+                            style="font-size:20px;" id="ach{{loop.index}}rarity2"></i></a></div>
+                <div class="newachievementrarity"><i class="fa fa fa-star" style="font-size:20px; color:#55c9ff"></i><a
+                        onclick="setNewAchievementRarity(3, 'RARE', {{loop.index}})"><i class="fa fa-square-o"
+                            style="font-size:20px;" id="ach{{loop.index}}rarity3"></i></a></div>
+                <div class="newachievementrarity"><i class="fa fa fa-star" style="font-size:20px; color:#f304f3"></i><a
+                        onclick="setNewAchievementRarity(4, 'ULTRARARE', {{loop.index}})"><i class="fa fa-square-o"
+                            style="font-size:20px;" id="ach{{loop.index}}rarity4"></i></a></div>
+            </div>
+            <div class="newachievementtext"><input type="text" class="newachievementinput" placeholder="Name"
+                    id="achtitle{{loop.index}}" value="{{achievement.name}}"><textarea class="newachievementinput"
+                    placeholder="Condition" id="achcondition{{loop.index}}">{{achievement.condition}}</textarea><input
+                    type="number" class="newachievementinput" placeholder="Goal" min="1" id="achgoal{{loop.index}}"
+                    value="{{achievement.amount}}"></div><input id="ach{{loop.index}}rarity" type="hidden"
+                value="{{achievement.rarity}}">
+                <input id="ach{{loop.index}}id" type="hidden"
+                value="{{achids[loop.index - 1]}}" class="achids">
+        </div>
+        <script>
+            prevImg = document.getElementById('previewAchImage{{loop.index}}');
+            {% if achievement.rarity == "COMMON" %}
+            rarity = document.getElementById("ach{{loop.index}}rarity1");
+            prevImg.style.boxShadow = "0px 0px 0px #00000000";
+            {% elif achievement.rarity == "UNCOMMON" %}
+            rarity = document.getElementById("ach{{loop.index}}rarity2");
+            prevImg.style.boxShadow = "0px 0px 15px " + "#fdb52f" + "50";
+            {% elif achievement.rarity == "RARE" %}
+            rarity = document.getElementById("ach{{loop.index}}rarity3");
+            prevImg.style.boxShadow = "0px 0px 15px " + "#55c9ff" + "50";
+            {% elif achievement.rarity == "ULTRARARE" %}
+            rarity = document.getElementById("ach{{loop.index}}rarity4");
+            prevImg.style.boxShadow = "0px 0px 15px " + "#f304f3" + "50";
+            {% endif %}
+            rarity.setAttribute("class", "fa fa-check-square-o");
+        </script>
+        <div class="division" id="newdivision{{loop.index}}"></div>
+        {% endfor %}
+        <div class="newgameaddachievement" id="addbutton">
+            <a onclick="newAchievement()">
+                <i class="fa fa-plus-square" style="font-size:48px;"></i>
+            </a>
+        </div>
+    </form>
+</div>
+<script type="text/javascript">
+    var freeid = {{ freeid| tojson | safe }};
+    var achids = {{ achids| tojson | safe }};
+</script>
+{% endblock %}

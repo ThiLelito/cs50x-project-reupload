@@ -1,0 +1,73 @@
+{% extends "dashboardlayout.html" %}
+
+{% block title %}
+    Dashboard Games
+{% endblock %}
+
+{% block dashboard %}
+        <div class="main" id="main">
+            <div class="gamesettings">
+                <h2>Game Selected:</h2>
+            </div>
+            <div class="gameslider">
+                <div class="gameamount" id="gameamount" style="text-align: center; margin: 20px;">
+                </div>
+                <div class="outergamelist">
+                    <button class="buttonleft" id="buttonleft" onclick="gameMoveButton('left')"><i
+                            class="fa fa-chevron-left" style="font-size:24px"></i></button>
+                    <div class="gamelist" id="gamelist">
+                        <div class="game" id="game">
+                            <img src="" width="180px" height="180px" style="border-radius: 20px;" id="gameicon" onload="imageload = 1">
+                            <div class="text">
+                                <h2 id="gametitle"></h2>
+                                <p id="gamedescription">
+                                </p>
+                            </div>
+                            <form id="editForm" action="/editgame" method="post">
+                                <input type="hidden" id="hiddenedit" name="hiddenedit">
+                                <a onclick="this.parentNode.submit();" class="icon"><i class="fa fa-edit"
+                                    style="font-size:24px; opacity: 50%;"></i></a>
+                            </form>
+                            <!--
+                            <a href="#" class="icon"><i class="fa fa-share-alt"
+                                    style="font-size:24px; opacity: 50%;"></i></a>
+                            -->
+                        </div>
+                    </div>
+                    <button class="buttonright" id="buttonright" onclick="gameMoveButton('right')"><i
+                            class="fa fa-chevron-right" style="font-size:24px"></i></button>
+                </div>
+
+            </div>
+            <div class="gameachievements">
+                <div class="achievementsbar">
+                    <div class="barprogress" id="barprogress">10%</div>
+                </div>
+                <div class="achievementsstats">
+                    <div class="stats common">
+                        <i class="fa fa-star" style="font-size:48px;color: #b9b9b9;"></i>
+                        <h2 id="statscommon"></h2>
+                    </div>
+                    <div class="stats uncommon">
+                        <i class="fa fa-star" style="font-size:48px;color: #fdb52f;"></i>
+                        <h2 id="statsuncommon"></h2>
+                    </div>
+                    <div class="stats rare">
+                        <i class="fa fa-star" style="font-size:48px;color: #55c9ff;"></i>
+                        <h2 id="statsrare"></h2>
+                    </div>
+                    <div class="stats ultrarare">
+                        <i class="fa fa-star" style="font-size:48px;color: #f304f3;"></i>
+                        <h2 id="statsultrarare"></h2>
+                    </div>
+                </div>
+                <div class="achievementstable" id="achievementstable">
+                </div>
+            </div>
+        </div>
+        <script type="text/javascript">
+            var jogos = {{ games|tojson|safe }};
+            var achievements = {{ achievements|tojson|safe }};
+            var rarities = {{ rarities|tojson|safe }};
+        </script>
+        {% endblock %}

@@ -1,0 +1,29 @@
+{% extends "homelayout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    <div class="loginpar">
+        <div class="login">
+            <h2>Create an account</h2>
+            <form action="/register" method="post">
+                <label for="userregister"><i class="fa fa-user-circle"></i></label>
+                <input type="text" name="userregister" id="userregister" placeholder="Username" id="userregister" minlength="8">
+                <br>
+                <label for="emailregister"><i class="fa fa-envelope"></i></label>
+                <input type="email" name="emailregister" id="emailregister" placeholder="Email" id="emailregister">
+                <br>
+                <label for="passregister"><i class="fa fa-lock"></i></label>
+                <input type="password" name="passregister" id="passregister" placeholder="Password" id="passregister" minlength="8">
+                <br>
+                <label for="repassregister"><i class="fa fa-lock"></i></label>
+                <input type="password" name="repassregister" id="repassregister" placeholder="Repeat Password" id="repassregister" minlength="8">
+                <br>
+                <button class="loginbut index" type="submit">Register</button><br>
+            </form>
+            Already registered? <a href="/login"><b>Login</b></a><br>
+        </div>
+    </div>
+    {% endblock %}
